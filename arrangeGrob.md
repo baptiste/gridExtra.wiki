@@ -45,6 +45,15 @@ grid.arrange(grobs = gs, layout_matrix = lay)
 
 ![](arrangeGrob_files/figure-markdown_github/layout-1.png)
 
+All cells are of equal size by default, but users may pass explicity `widths` and/or `heights` in any valid grid units,
+
+``` r
+grid.arrange(grobs=gs[1:3], ncol=2, widths = unit(1:2, "null"), 
+             heights=unit(c(1,10), c("in", "mm")))
+```
+
+![](arrangeGrob_files/figure-markdown_github/sizes-1.png)
+
 The `grid.arrange()` function draws on the device; for more complex layouts, we may want to store the gtable and combine it with other objects, e.g. forming nested layouts. To this end, use `arrangeGrob()`,
 
 ``` r
