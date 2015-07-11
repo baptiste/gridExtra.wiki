@@ -7,7 +7,7 @@ Arranging multiple grobs on a page
 -->
 The `grid` package provides low-level functions to create graphical objects (`grobs`), and position them on a page in specific `viewports`. The `gtable` package introduced a higher-level layout scheme, arguably more amenable to user-level interaction. With the `arrangeGrob/grid.arrange()` pair of functions, `gridExtra` builds upon `gtable` to arrange multiple grobs on a page.
 
-In this example we mix a few grobs and plots
+In this example we mix a few grobs and plots,
 
 ``` r
 library(gridExtra)
@@ -67,8 +67,9 @@ grid.arrange(g1, g2, ncol=2)
 Finally, we may want to place grobs on multiple pages; the `marrangeGrob()` function provides a convenient interface for this, also compatible with `ggsave()`.
 
 ``` r
+set.seed(123)
 pl <- lapply(1:11, function(.x) 
-             qplot(1:10, rnorm(10), main=paste("plot",.x)))
+             qplot(1:10, rnorm(10), main=paste("plot", .x)))
 ml <- marrangeGrob(pl, nrow=2, ncol=2)
 ## interactive use; open new devices
 ml
