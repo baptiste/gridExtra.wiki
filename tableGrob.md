@@ -1,11 +1,7 @@
-Displaying tables as grid graphics
-==================================
-
-<!-- 
-%\VignetteEngine{knitr::rmarkdown}
-%\VignetteIndexEntry{tableGrob}
--->
 Tabular data is usually formatted outside the graphics device, e.g via LaTeX, or html tables. However, in some cases it may be convenient to display *small* tables alongside graphics. A couple of packages offer this possibility with base graphics (`plotrix` for instance); the `gridExtra` provides the pair of `tableGrob/grid.table` functions for this purpose. Note that the tables are quite inefficient, each cell containing two individual grobs.
+
+Basic usage
+-----------
 
 ``` r
 library(gridExtra)
@@ -15,6 +11,9 @@ grid.table(d)
 ```
 
 ![](tableGrob_files/figure-markdown_github/basic-1.png)
+
+Spacing
+-------
 
 The spacing of each row/column is automatic, and will adjust to bigger cell contents. Plotmath notation may be used, with the `parse=TRUE` argument. Note that this is applied to individual strings of text, and reverts to standard text if parsing fails (this is useful when mixing multiline text with plotmath in different cells).
 
@@ -30,6 +29,9 @@ grid.table(d, theme=tt)
 
 ![](tableGrob_files/figure-markdown_github/annotations-1.png)
 
+Aesthetic formatting
+--------------------
+
 The formatting is controlled by *themes*, which are nested lists of graphical parameters. See `ttheme_default` and `ttheme_minimal` for two built-in examples. Changing a few parameters at a time amounts to modifying the list with the new values.
 
 ``` r
@@ -44,6 +46,9 @@ grid.arrange(
 ```
 
 ![](tableGrob_files/figure-markdown_github/theme-1.png)
+
+Text justification
+------------------
 
 The text labels can be justified; the default is "centre" for the core, header, and row names. These settings can be adjusted by passing the relevant parameters of `textGrob` via the theme nested lists,
 
@@ -61,6 +66,9 @@ grid.arrange(
 ```
 
 ![](tableGrob_files/figure-markdown_github/justify-1.png)
+
+Further gtable processing and integration
+-----------------------------------------
 
 Being based on `gtable`, the table can be further processed. In particular, we may edit the cell sizes to align with other content on the page.
 

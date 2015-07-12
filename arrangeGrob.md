@@ -1,11 +1,7 @@
-Arranging multiple grobs on a page
-==================================
-
-<!-- 
-%\VignetteEngine{knitr::rmarkdown}
-%\VignetteIndexEntry{arrangeGrob}
--->
 The `grid` package provides low-level functions to create graphical objects (`grobs`), and position them on a page in specific `viewports`. The `gtable` package introduced a higher-level layout scheme, arguably more amenable to user-level interaction. With the `arrangeGrob/grid.arrange()` pair of functions, `gridExtra` builds upon `gtable` to arrange multiple grobs on a page.
+
+Basic usage
+-----------
 
 In this example we mix a few grobs and plots,
 
@@ -23,6 +19,9 @@ grid.arrange(t, p, p2, r, ncol=2)
 
 ![](arrangeGrob_files/figure-markdown_github/basic-1.png)
 
+Title and/or annotations
+------------------------
+
 ``` r
 gs <- lapply(1:9, function(ii) 
   grobTree(rectGrob(gp=gpar(fill=ii, alpha=0.5)), textGrob(ii)))
@@ -34,7 +33,10 @@ grid.rect(gp=gpar(fill=NA))
 
 ![](arrangeGrob_files/figure-markdown_github/annotations-1.png)
 
-We can also provide more complex layouts,
+Complex layouts
+---------------
+
+We can provide a matrix defining the layout,
 
 ``` r
 lay <- rbind(c(1,1,1,2,3),
@@ -54,6 +56,9 @@ grid.arrange(grobs=gs[1:3], ncol=2, widths = 1:2,
 
 ![](arrangeGrob_files/figure-markdown_github/sizes-1.png)
 
+Nested layouts with `arrangeGrob`
+---------------------------------
+
 The `grid.arrange()` function draws on the device; for more complex layouts, we may want to store the gtable and combine it with other objects, e.g. forming nested layouts. To this end, use `arrangeGrob()`,
 
 ``` r
@@ -63,6 +68,9 @@ grid.arrange(g1, g2, ncol=2)
 ```
 
 ![](arrangeGrob_files/figure-markdown_github/grob-1.png)
+
+Multipe pages output
+--------------------
 
 Finally, we may want to place grobs on multiple pages; the `marrangeGrob()` function provides a convenient interface for this, also compatible with `ggsave()`.
 
