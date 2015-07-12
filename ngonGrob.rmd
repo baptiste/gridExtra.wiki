@@ -1,0 +1,7 @@
+---
+output:
+  md_document:
+    variant: markdown_github
+---
+```{r setup, child='~/Documents/github/gridextra/vignettes/ngonGrob.rmd'}
+```
