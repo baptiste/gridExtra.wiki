@@ -1,4 +1,4 @@
-Tabular data is usually formatted outside the graphics device, e.g via LaTeX, or html tables. However, in some cases it may be convenient to display *small* tables alongside graphics. A couple of packages offer this possibility with base graphics (`plotrix` for instance); the `gridExtra` provides the pair of `tableGrob/grid.table` functions for this purpose. Note that the tables are quite inefficient, each cell containing two individual grobs.
+Tabular data is usually formatted outside the graphics device, e.g via LaTeX, or html tables. However, in some cases it may be convenient to display *small* tables alongside graphics. A couple of packages offer this possibility with base graphics (`plotrix` for instance); the `gridExtra` provides the pair of `tableGrob/grid.table` functions for this purpose.
 
 Basic usage
 -----------
@@ -23,7 +23,7 @@ d[1,2] <- "this\nis\ntall"
 colnames(d) <- c("alpha*integral(xdx,a,infinity)", 
                  "this text\nis high", 'alpha/beta')
 
-tt <- ttheme_default(colhead=list(parse=TRUE))
+tt <- ttheme_default(colhead=list(fg_params = list(parse=TRUE)))
 grid.table(d, theme=tt)
 ```
 
@@ -35,9 +35,12 @@ Aesthetic formatting
 The formatting is controlled by *themes*, which are nested lists of graphical parameters. See `ttheme_default` and `ttheme_minimal` for two built-in examples. Changing a few parameters at a time amounts to modifying the list with the new values.
 
 ``` r
-tt1 <- ttheme_default()
+tt1 <- ttheme_default(core=list(fg_params=list(fontface=3)))
 tt2 <- ttheme_minimal()
-tt3 <- ttheme_minimal(core=list(bg.par = list(fill = blues9, col=NA)), colhead=list(fg.par=list(col="navyblue")))
+tt3 <- ttheme_minimal(core=list(bg_params = list(fill = blues9, 
+                                                 col=NA)), 
+                      colhead=list(fg_params=list(col="navyblue")))
+
 grid.arrange(
   tableGrob(iris[1:4, 1:2], theme=tt1),
   tableGrob(iris[1:4, 1:2], theme=tt2),
@@ -54,10 +57,10 @@ The text labels can be justified; the default is "centre" for the core, header, 
 
 ``` r
 tt1 <- ttheme_default()
-tt2 <- ttheme_default(core=list(fg.par=list(hjust=1, x=0.9)),
-                      rowhead=list(fg.par=list(hjust=1, x=0.95)))
-tt3 <- ttheme_default(core=list(fg.par=list(hjust=0, x=0.1)),
-                      rowhead=list(fg.par=list(hjust=0, x=0)))
+tt2 <- ttheme_default(core=list(fg_params=list(hjust=1, x=0.9)),
+                      rowhead=list(fg_params=list(hjust=1, x=0.95)))
+tt3 <- ttheme_default(core=list(fg_params=list(hjust=0, x=0.1)),
+                      rowhead=list(fg_params=list(hjust=0, x=0)))
 grid.arrange(
   tableGrob(mtcars[1:4, 1:2], theme=tt1),
   tableGrob(mtcars[1:4, 1:2], theme=tt2),
@@ -87,13 +90,13 @@ We may also access individual cells, e.g. to highlight a value.
 g <- tableGrob(iris[1:4, 1:3])
 find_cell <- function(table, row, col, name="core-fg"){
   l <- table$layout
-  which(l$t==row & l$l==col & l$name == name)
+  which(l$t==row & l$l==col & l$name==name)
 }
 
 ind <- find_cell(g, 3, 2, "core-fg")
-ind2 <- find_cell(g, 3, 2, "core-bg")
+ind2 <- find_cell(g, 2, 3, "core-bg")
 g$grobs[ind][[1]][["gp"]] <- gpar(fontsize=15, fontface="bold")
-g$grobs[ind2][[1]][["gp"]] <- gpar(fill="darkolivegreen1")
+g$grobs[ind2][[1]][["gp"]] <- gpar(fill="darkolivegreen1", lwd=5)
 grid.draw(g)
 ```
 
@@ -115,7 +118,7 @@ grid.ftable <- function(d, padding = unit(4, "mm"), ...) {
                            rbind(colnames(d),
                                  as.matrix(d)))
   
-  ## string width and height. 
+  ## string width and height
   w <- apply(extended_matrix, 2, strwidth, "inch")
   h <- apply(extended_matrix, 2, strheight, "inch")
   

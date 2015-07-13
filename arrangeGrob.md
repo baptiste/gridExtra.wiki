@@ -69,8 +69,8 @@ grid.arrange(g1, g2, ncol=2)
 
 ![](arrangeGrob_files/figure-markdown_github/grob-1.png)
 
-Multipe pages output
---------------------
+Multiple pages output
+---------------------
 
 Finally, we may want to place grobs on multiple pages; the `marrangeGrob()` function provides a convenient interface for this, also compatible with `ggsave()`.
 
@@ -79,13 +79,10 @@ set.seed(123)
 pl <- lapply(1:11, function(.x) 
              qplot(1:10, rnorm(10), main=paste("plot", .x)))
 ml <- marrangeGrob(pl, nrow=2, ncol=2)
-## interactive use; open new devices
+## non-interactive use, multipage pdf
+## ggsave("multipage.pdf", ml)
+## interactive use; calling `dev.new` multiple times
 ml
 ```
 
 ![](arrangeGrob_files/figure-markdown_github/marrange-1.png) ![](arrangeGrob_files/figure-markdown_github/marrange-2.png) ![](arrangeGrob_files/figure-markdown_github/marrange-3.png)
-
-``` r
-## non-interactive use, multipage pdf
-## ggsave("multipage.pdf", ml)
-```
