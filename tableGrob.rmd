@@ -2,6 +2,7 @@
 output:
   md_document:
     variant: markdown_github
+    toc: yes
 ---
 ```{r setup, child='~/Documents/github/gridextra/vignettes/tableGrob.rmd'}
 ```

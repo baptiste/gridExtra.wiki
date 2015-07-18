@@ -1,3 +1,10 @@
+-   Basic usage
+-   Spacing
+-   Aesthetic formatting
+-   Text justification
+-   Further gtable processing and integration
+-   Faster tables: an alternative grid function
+
 Tabular data is usually formatted outside the graphics device, e.g via LaTeX, or html tables. However, in some cases it may be convenient to display *small* tables alongside graphics. A couple of packages offer this possibility with base graphics (`plotrix` for instance); the `gridExtra` provides the pair of `tableGrob/grid.table` functions for this purpose.
 
 Basic usage
