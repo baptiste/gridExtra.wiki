@@ -1,3 +1,9 @@
+-   Basic usage
+-   Title and/or annotations
+-   Complex layouts
+-   Nested layouts with `arrangeGrob`
+-   Multiple pages output
+
 The `grid` package provides low-level functions to create graphical objects (`grobs`), and position them on a page in specific `viewports`. The `gtable` package introduced a higher-level layout scheme, arguably more amenable to user-level interaction. With the `arrangeGrob/grid.arrange()` pair of functions, `gridExtra` builds upon `gtable` to arrange multiple grobs on a page.
 
 Basic usage

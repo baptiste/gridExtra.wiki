@@ -1,3 +1,7 @@
+-   Basic usage
+-   Rotated and stretched polygons
+-   Ellipses
+
 The `gridExtra` package provides a basic implementation of regular polygons, `ngonGrob()/grid.ngon`, and a convenience function to draw ellipses, `ellipseGrob()/grid.ellipse()`. We illustrate below the basic usage of these vectorised functions.
 
 Basic usage
