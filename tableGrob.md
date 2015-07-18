@@ -86,6 +86,23 @@ grid.arrange(g, g2, nrow=1, newpage = FALSE)
 
 ![](tableGrob_files/figure-markdown_github/sizes-1.png)
 
+The alignment of several tables can be achieved with the `gtable_join` function (internal copy adapted from `gtable`),
+
+``` r
+d1 <- PlantGrowth[1:3,1, drop=FALSE]
+d2 <- PlantGrowth[1:2,1:2]
+
+g1 <- tableGrob(d1)
+g2 <- tableGrob(d2)
+
+haligned <- gtable_join(g1,g2, along=1)
+valigned <- gtable_join(g1,g2, along=2)
+grid.newpage()
+grid.arrange(haligned, valigned, ncol=2)
+```
+
+![](tableGrob_files/figure-markdown_github/align-1.png)
+
 Other grobs such as separating lines may be added.
 
 ``` r
