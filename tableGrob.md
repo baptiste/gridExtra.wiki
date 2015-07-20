@@ -3,6 +3,7 @@
 -   Aesthetic formatting
 -   Text justification
 -   Further gtable processing and integration
+    -   Borders and separators
 -   Faster tables: an alternative grid function
 
 Tabular data is usually formatted outside the graphics device, e.g via LaTeX, or html tables. However, in some cases it may be convenient to display *small* tables alongside graphics. A couple of packages offer this possibility with base graphics (`plotrix` for instance); the `gridExtra` provides the pair of `tableGrob/grid.table` functions for this purpose.
@@ -110,15 +111,22 @@ grid.arrange(haligned, valigned, ncol=2)
 
 ![](tableGrob_files/figure-markdown_github/align-1.png)
 
+### Borders and separators
+
 Other grobs such as separating lines may be added.
 
 ``` r
 g <- tableGrob(iris[1:4, 1:3], theme=ttheme_minimal())
 separators <- replicate(ncol(g) - 2, 
-                     segmentsGrob(x1 = unit(0,"npc")), 
+                     segmentsGrob(x1 = unit(0, "npc")), 
                      simplify=FALSE)
+## add vertical lines on the left side of columns (after 2nd)
 g <- gtable::gtable_add_grob(g, grobs = separators, 
                      t = 1, b = nrow(g), l = seq_len(ncol(g)-2)+2)
+## add rectangular box around table core
+g <- gtable::gtable_add_grob(g, 
+                             grobs = rectGrob(gp=gpar(fill=NA)), 
+                     t = 2, b = nrow(g), l = 2, r=ncol(g))
 grid.draw(g)
 ```
 
