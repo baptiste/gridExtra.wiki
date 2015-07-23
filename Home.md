@@ -2,11 +2,11 @@ Welcome to the gridextra wiki!
 
 ## Features implemented
 
-[tableGrob](tableGrob: display graphical tables with grid graphics)
+[tableGrob](https://github.com/baptiste/gridextra/wiki/tableGrob): display graphical tables with grid graphics
 
-[arrangeGrob](arrangeGrob: arrange multiple grid graphics on a page)
+[arrangeGrob](https://github.com/baptiste/gridextra/wiki/arrangeGrob): arrange multiple grid graphics on a page
 
-[ngonGrob](ngonGrob: draw regular polygons and ellipses)
+[ngonGrob](https://github.com/baptiste/gridextra/wiki/ngonGrob): draw regular polygons and ellipses
 
 ## Relation to grid, gtable, and ggplot2
 
