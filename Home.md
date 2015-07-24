@@ -14,16 +14,30 @@ Historically, `gridExtra` was based directly on `grid`, but from v>=2.0.0, I dec
 
 ## FAQ
 
+### Problems with arrangeGrob
 > `print(arrangeGrob(p))` used to plot, now it just prints some information about the gtable. What happened, and what should I do?
 
 `print()` used to draw the results of `arrangeGrob()`, which was a design decision (reluctantly) inherited from lattice and ggplot2. The conventional way of displaying grid-based graphics is `grid.draw()`, and that's what gtable uses. So if you saved a grob `g`, and want to display it, use `grid.draw(g)` (possibly after `grid.newpage()` if you want a blank page below. Incidentally, `ggplot2` recently gained a `grid.draw` method (in the dev version), so this will eventually get a bit more consistent.
 
 BTW, `plot(g)` will produce some output, but meant for debugging only; you really want to use `grid.draw()`.
 
+### Problems with ggsave
+
 > I used `ggsave()` from `ggplot2` to save the grobs returned by `arrangeGrob()`, now it fails. What happened, and what should I do?
 
 The current version of `ggsave()` does some checking that the plot object is of class `ggplot`, which prevents its use for other grobs. `arrangeGrob` used to trick it with a fake "ggplot" class, but it wasn't a good strategy. Instead, I've convinced Hadley to remove the class check in ggsave, which you can get in the dev version of ggplot2.
 
+### Problems with Rstudio
+
 > `marrangeGrob` doesn't seem to work with Rstudio.
 
 There was a problem calling `dev.new` with Rstudio's built-in graphics device, [it's now fixed](http://comments.gmane.org/gmane.comp.lang.r.packages.devel/110)
+
+### Problems with Shiny
+
+
+> Shiny's `renderPlot()` [doesn't render my plots](https://github.com/rstudio/shiny/issues/781) with `grid.arrange`
+
+[Link to a suggested workaround](https://github.com/baptiste/gridextra/blob/master/inst/testing/shiny.R)
+
+
