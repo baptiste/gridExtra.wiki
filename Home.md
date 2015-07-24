@@ -19,7 +19,7 @@ Historically, `gridExtra` was based directly on `grid`, but from v>=2.0.0, I dec
 
 `print()` used to draw the results of `arrangeGrob()`, which was a design decision (reluctantly) inherited from lattice and ggplot2. The conventional way of displaying grid-based graphics is `grid.draw()`, and that's what gtable uses. So if you saved a grob `g`, and want to display it, use `grid.draw(g)` (possibly after `grid.newpage()` if you want a blank page below. Incidentally, `ggplot2` [recently gained a `grid.draw` method](https://github.com/hadley/ggplot2/commit/7387d39ad9a2121be393f2e0d9215d6e1bbc3b1a) (in the dev version), so this will eventually get a bit more consistent.
 
-BTW, `plot(g)` will produce some output, but meant for debugging only; you really want to use `grid.draw()`.
+BTW, `plot(g)` will produce some output, but [meant for debugging only](https://github.com/hadley/gtable/issues/39); you really want to use `grid.draw()`.
 
 ### Problems with ggsave
 
@@ -39,5 +39,4 @@ There was a problem calling `dev.new` with Rstudio's built-in graphics device, [
 > Shiny's `renderPlot()` [doesn't render my plots](https://github.com/rstudio/shiny/issues/781) with `grid.arrange`
 
 [Link to a suggested workaround](https://github.com/baptiste/gridextra/blob/master/inst/testing/shiny.R)
-
 
