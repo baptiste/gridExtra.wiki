@@ -41,7 +41,9 @@ There was a problem calling `dev.new` with Rstudio's built-in graphics device, [
 [Link to a suggested workaround](https://github.com/baptiste/gridextra/blob/master/inst/testing/shiny.R)
 
 
-## The table doesn't fit on the page
+## Problems with `grid.table()`
+
+> The table doesn't fit on the page
 
 Two options: 
 
