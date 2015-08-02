@@ -40,3 +40,10 @@ There was a problem calling `dev.new` with Rstudio's built-in graphics device, [
 
 [Link to a suggested workaround](https://github.com/baptiste/gridextra/blob/master/inst/testing/shiny.R)
 
+
+## The table doesn't fit on the page
+
+Two options: 
+
+1. [resize the content](http://stackoverflow.com/a/31620903/471093)
+2. [split the table into multiple pages](http://stackoverflow.com/a/31767682/471093)
