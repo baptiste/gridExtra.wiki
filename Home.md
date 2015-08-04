@@ -49,3 +49,8 @@ Two options:
 
 1. [resize the content](http://stackoverflow.com/a/31620903/471093)
 2. [split the table into multiple pages](http://stackoverflow.com/a/31767682/471093)
+
+## Old functions removed from the package
+
+Initially, `gridExtra` included more grob functions, largely experimental: `borderGrob` (rectangular borders of type "L", "U", etc.), `barbedGrob` (points and lines inspired by type="b" in base graphics), `stextGrob` (text with shadow border), `patternGrob` (fill patterns for rectangles), etc.. With the more recent update, I removed these from the codebase, in an attempt to clean up the package and simplify maintenance. 
+[Here's a link](https://github.com/baptiste/gridextra/tree/28f81b81c3554191e29504c313a96e6f0245aba4/R) to the last commit before those functions were removed.
