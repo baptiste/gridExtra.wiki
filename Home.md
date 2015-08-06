@@ -35,7 +35,6 @@ There was a problem calling `dev.new` with Rstudio's built-in graphics device, [
 
 ### Problems with Shiny
 
-
 > Shiny's `renderPlot()` [doesn't render my plots](https://github.com/rstudio/shiny/issues/781) with `grid.arrange`
 
 [Link to a suggested workaround](https://github.com/baptiste/gridextra/blob/master/inst/testing/shiny.R)
@@ -54,3 +53,12 @@ Two options:
 
 Initially, `gridExtra` included more grob functions, largely experimental: `borderGrob` (rectangular borders of type "L", "U", etc.), `barbedGrob` (points and lines inspired by type="b" in base graphics), `stextGrob` (text with shadow border), `patternGrob` (fill patterns for rectangles), etc.. With the more recent update, I removed these from the codebase, in an attempt to clean up the package and simplify maintenance. 
 [Here's a link](https://github.com/baptiste/gridextra/tree/28f81b81c3554191e29504c313a96e6f0245aba4/R) to the last commit before those functions were removed.
+
+### The new version of gridExtra broke my code, I want the old one back
+
+Consider browsing the package vignettes and this wiki page to see if the new system could work for you; in my opinion the code has much improved, albeit with some important changes in user interface.
+If you cannot find a way to use the newer version, e.g. because your code relies on experimental grobs that have been removed from the package, you can 
+
+- install an older version of gridExtra, [available on CRAN archives](https://cran.r-project.org/src/contrib/Archive/gridExtra/)
+
+- browse the commit history for an [older version of the code](https://github.com/baptiste/gridextra/commit/2c935bf9ec6d6d2a77cb0de2180b5e085d26ef39), and grab the function that you need. Feel free to include it in your own package if necessary.
