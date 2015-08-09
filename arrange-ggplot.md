@@ -101,19 +101,93 @@ grid.draw(g)
 
 ### Fix the panel size
 
+In some cases, having ggplot2 expand the plot panel to best fit the available space isn't ideal: for instance, we may want to produce multiple plots to appear on different pages of a beamer/powerpoint presentation, and the successive pages should have the exact same layout for smoother visual transition. Another use-case is to embed multiple separate graphics in a drawing/page layout software, such as Inkscape, Illustrator, etc. In this situation the plot alignement will be made manually, but the plots should not be rescaled (otherwise the fonts will be distorted). For such situations, the easiest solution is to set fixed dimensions to the gtable produced by ggplot2. This is illustrated below using a helper function.
+
+``` r
+set_panel_size <- function(p=NULL, g=ggplotGrob(p), file=NULL, 
+                           margin = unit(1,"mm"),
+                           width=unit(3, "cm"), height=unit(2, "cm")){
+  
+  panels <- g$layout$name=="panel"
+  panel_index_w<- g$layout$l[panels]
+  panel_index_h<- g$layout$t[panels]
+  nw <- length(unique(panel_index_w))
+  nh <- length(unique(panel_index_h))
+  g$widths[panel_index_w] <- rep(list(width), nw)
+  g$heights[panel_index_h] <- rep(list(height), nh)
+  class(g) <- c("fixed", class(g), "ggplot")
+  if(!is.null(file))
+   ggsave(file, g, 
+          width = convertWidth(sum(g$widths) + margin, 
+                               unitTo = "in", valueOnly = TRUE),
+          height = convertHeight(sum(g$heights) + margin, 
+                                 unitTo = "in", valueOnly = TRUE))
+
+  g
+}
+```
+
+Note that the total size is now fixed, therefore when exporting the plot on a device it can be useful to query the size and set the width and height accordingly, to avoid clipping or white margins. This is taken into account in this example, working with `ggsave`.
+
 ### Multiple pages?
+
+Plots produced by `ggplot2`, including those with facets, and those combined with `grid.arrange()`, are always displayed on a single page. Sometimes, however, there isn't enough room to display all the information, and it becomes necessary to split the output on multiple pages. A convenient approach consists in storing all the plots in a list, and plotting subsets of them on subsequent pages. The `gridExtra` package can simplify this process with the helper function `marrangeGrob()`, sharing a common syntax with `grid.arrange()`, but outputting as many pages as required by the total number of plots and per-page layout.
 
 Mixed graphical components
 --------------------------
 
 ### Titles and subtitles
 
+Adding a global title and/or subtitle to a page with multiple plots is easy with `grid.arrange()`: use the `top`, `bottom`, `left`, or `right` parameters to pass either a text string, or a grob for finer control.
+
+``` r
+grid.arrange(p3, p3, p3, nrow=1,
+             top="Title of the page", 
+             bottom = textGrob("this footnote is right-justified",
+                               gp = gpar(fontface=3, fontsize=9),
+                               hjust=1, x=1))
+```
+
+![](arrange-ggplot_files/figure-markdown_github/titles-1.png)
+
 ### Legends
+
+When arranging multiple plots, one may wish to share a legend between some of them (although in general this is a clear hint that facetting might be a better option). The procedure involves extracting the legend from one graph, creating a custom layout, and inserting the plots and legend in their corresponding cell.
+
+``` r
+arrange_2x1_shared_legend <- function(p1, p2) {
+   
+    g1 <- ggplotGrob(p1)
+    id.legend <- grep("guide", g1$layout$name)
+    legend <- g1[["grobs"]][[id.legend]]
+    lwidth <- sum(legend$width)
+    
+    grid.arrange(p1 + theme(legend.position="none"), 
+                 p2 + theme(legend.position="none"), 
+                 legend, 
+                 layout_matrix = rbind(c(1,3), c(2,3)),
+                 widths = unit.c(unit(1, "npc") - lwidth, lwidth))
+}
+arrange_2x1_shared_legend(p1, p2)
+```
+
+![](arrange-ggplot_files/figure-markdown_github/legend-1.png)
 
 ### Tables and other grobs
 
+As we've seen in the previous examples, `ggplots` are grobs, which can be placed and manipulated. Likewise, other grobs can be added to the mix. For instance, one may wish to add a small table next to the plot, as produced by the `tableGrob` function in `gridExtra`.
+
+``` r
+grid.arrange(tableGrob(mtcars[1:4, 1:4]), p2, 
+             ncol=2, widths=c(1.5, 1), clip=FALSE)
+```
+
+![](arrange-ggplot_files/figure-markdown_github/tables-1.png)
+
 Alternative options
 -------------------
+
+We've focused on `grid.arrange()` for simplicity, but there are numerous alternatives to achieve similar arrangements of plots. We list below some of the most common options.
 
 ### grid viewports and layouts
 
