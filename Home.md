@@ -61,4 +61,4 @@ If you cannot find a way to use the newer version, e.g. because your code relies
 
 - install an older version of gridExtra, [available on CRAN archives](https://cran.r-project.org/src/contrib/Archive/gridExtra/)
 
-- browse the commit history for an [older version of the code](https://github.com/baptiste/gridextra/commit/2c935bf9ec6d6d2a77cb0de2180b5e085d26ef39), and grab the function that you need. Feel free to include it in your own package if necessary.
+- browse the commit history for an [older version of the code](https://github.com/baptiste/gridextra/tree/2c935bf9ec6d6d2a77cb0de2180b5e085d26ef39), and grab the function that you need. Feel free to include it in your own package if necessary.
