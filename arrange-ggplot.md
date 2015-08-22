@@ -12,7 +12,7 @@
     -   grid viewports and layouts
     -   Other packages/implementations
 
-If you want to arrange multiple plots, you will need to learn a little bit of `grid`, the underlying graphics system used by `ggplot2`.
+The plots produced by `ggplot2` are self-contained graphical objects that may be displayed at arbitrary positions on a page. Notably, it is possible to combine multiple plots, and other graphical objects on a single page of output, although to do so you will need to learn a little bit of `grid`, the underlying graphics system used by `ggplot2`, or use helper functions provided by other packages such as `gridExtra`.
 
 An individual ggplot object contains multiple pieces -- axes, plot panel(s), titles, legends --, and their layout is defined and enforced via the `gtable` package, itself built around the lower-level `grid` package. The following schematic illustrates the relation between these packages.
 
@@ -21,7 +21,7 @@ An individual ggplot object contains multiple pieces -- axes, plot panel(s), tit
 Arranging multiple plots on a page
 ----------------------------------
 
-To begin, let's create three plots that we can experiment with. When arranging multiple plots on a page, it will usually be easiest to create them, assign them to variables and, ultimately, render them on the graphics device. This strategy also makes it easier to experiment with plot placement independent of content, e.g. using dummy rectangles (`rectGrob()`) in place of the actual plots.
+To begin, we'll create four example plots that we can experiment with. When arranging multiple elements on a page, it will usually be easiest to create them, assign them to variables and, ultimately, render them on the graphics device. This strategy also makes it easier to experiment with plot placement independently of content, e.g. using dummy rectangles (`rectGrob()`) in place of the actual plots.
 
 ``` r
 library(ggplot2)
@@ -32,22 +32,24 @@ p4 <- p1 + facet_wrap(~carb, nrow=1) + theme(legend.position="none") +
   ggtitle("facetted plot")
 ```
 
-![Basic plots that we want to organise on a page.](arrange-ggplot_files/figure-markdown_github/basic-1.png)
+![A few plots that we want to organise on a page.](arrange-ggplot_files/figure-markdown_github/basic-1.png)
 
 ### Basic strategy
 
-The easiest approach to assemble multiple plots on a page is to use the `grid.arrange()` function from the gridExtra package; in fact, we used it in the above illustration. With `grid.arrange()`, one can reproduce the behaviour of the base functions `par(mfrow)`, specifying either the number of rows or columns,
+The easiest approach to assemble multiple plots on a page is to use the `grid.arrange()` function from the `gridExtra` package; in fact, that's what we used for the previous figure. With `grid.arrange()`, one can reproduce the behaviour of the base functions `par(mfrow=c(r,c))`, specifying either the number of rows or columns,
 
 ``` r
-grid.arrange(p1, p2, nrow=1)
+grid.arrange(p1, p2, nrow = 1)
 ```
 
 ![Basic usage of `grid.arrange()`](arrange-ggplot_files/figure-markdown_github/arrange1-1.png)
 
-More complex layouts can be achieved by passing specific dimensions (widths or heights), or even a layout matrix defining the position of each plot in a rectangular grid. For clarity, we'll use a list `gl` of dummy rectangles instead of plots, but the effect is identical.
+If layout parameters are ommitted altogether, `grid.arrange()` will calculate a default number of rows and columns to organise the plots.
+
+More complex layouts can be achieved by passing specific dimensions (widths or heights), or a layout matrix defining the position of each plot in a rectangular grid. For the sake of clarity, we'll use a list `gl` of dummy rectangles, but the process is identical for plots.
 
 ``` r
-grid.arrange(grobs = gl, widths = c(2,1,1),
+grid.arrange(grobs = gl, widths = c(2, 1, 1),
              layout_matrix = rbind(c(1,2,NA), 
                                    c(3,3,4)))
 ```
@@ -81,7 +83,7 @@ A common request for presenting multiple plots on a single page is to align the 
 
 `grid.arrange()` makes no attempt at aligning the plot panels; instead, it merely places the objects into a rectangular grid, where they fit each cell according to the varying size of plot elements. The following figure illustrates the typical structure of ggplots.
 
-![Colour-coded structure of examplar ggplot layouts. Note how the panels vary in size from plot to plot, as they accommodate the other graphical components.](arrange-ggplot_files/figure-markdown_github/plotstructure-1.png)
+![Colour-coded structure of examplar ggplot layouts. Note how the panels (red) vary in size from plot to plot, as they accommodate the other graphical components.](arrange-ggplot_files/figure-markdown_github/plotstructure-1.png)
 
 As we can readily appreciate, each plot panel stretches or shrinks according to the other plot elements, e.g. guides, axes, titles, etc. This often results in misaligned plot panels.
 
