@@ -191,18 +191,35 @@ Alternative options
 
 We've focused on `grid.arrange()` for simplicity, but there are numerous alternatives to achieve similar arrangements of plots. We list below some of the most common options.
 
+| Package      |    Function(s)   | ggsave compat. | alignment |
+|--------------|:----------------:|:--------------:|:---------:|
+| grid         |    `viewport`    |       no       |     no    |
+| gtable       | `rbind`, `cbind` |       yes      |    yes    |
+| gridExtra    |  `grid.arrange`  |       yes      |     no    |
+| cowplot      |    `plot_grid`   |      yes\*     |   yes\*   |
+| (r cookbook) |    `multiplot`   |       no       |     no    |
+| ?            |     `layOut`     |       no       |     no    |
+
 ### grid viewports and layouts
 
-The key concept you'll need to learn about is a viewport: a rectangular subregion of the display. The default viewport takes up the entire plotting region, and by customising the viewport you can arrange a set of plots in just about any way you can imagine.
+Underlying all these other packages is the `grid` package, included in the core R distribution. This package provides the low-level functions used for drawing and placing objects on a device. The key concept for object placeement is that of a *viewport*: in grid terminology, this represents a rectangular subregion of the display. The default viewport takes up the entire page (device window), and by customising the viewport's location, size, and even orientation you can arrange a set of plots in just about any way you can imagine.
 
 -   viewports
 -   grid.layout
--   frameGrob
+-   frameGrob?
 
-Note: incompatible with ggsave
+``` r
+pushViewport(viewport(layout = grid.layout(2, 2)))
+vplayout <- function(x, y) viewport(layout.pos.row = x, layout.pos.col = y)
+print(p1, vp = vplayout(1, 1:2))
+print(p2, vp = vplayout(2, 1))
+print(p3, vp = vplayout(2, 2))
+```
+
+![](arrange-ggplot_files/figure-markdown_github/comp-1.png)
 
 ### Other packages/implementations
 
 -   multiplot
 -   cowplot
--   layOut or something
+-   layOut?
