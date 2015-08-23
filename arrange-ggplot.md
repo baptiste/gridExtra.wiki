@@ -10,7 +10,6 @@
     -   Tables and other grobs
 -   Alternative options
     -   grid viewports and layouts
-    -   Other packages/implementations
 
 The plots produced by `ggplot2` are self-contained graphical objects that may be displayed at arbitrary positions on a page. Notably, it is possible to combine multiple plots, and other graphical objects on a single page of output, although to do so you will need to learn a little bit of `grid`, the underlying graphics system used by `ggplot2`, or use helper functions provided by other packages such as `gridExtra`.
 
@@ -191,22 +190,17 @@ Alternative options
 
 We've focused on `grid.arrange()` for simplicity, but there are numerous alternatives to achieve similar arrangements of plots. We list below some of the most common options.
 
-| Package      |    Function(s)   | ggsave compat. | alignment |
-|--------------|:----------------:|:--------------:|:---------:|
-| grid         |    `viewport`    |       no       |     no    |
-| gtable       | `rbind`, `cbind` |       yes      |    yes    |
-| gridExtra    |  `grid.arrange`  |       yes      |     no    |
-| cowplot      |    `plot_grid`   |      yes\*     |   yes\*   |
-| (r cookbook) |    `multiplot`   |       no       |     no    |
-| ?            |     `layOut`     |       no       |     no    |
+| Package                                                                                |    Function(s)   | ggsave compat. | alignment |
+|----------------------------------------------------------------------------------------|:----------------:|:--------------:|:---------:|
+| grid                                                                                   |    `viewport`    |       no       |     no    |
+| [gridExtra](https://github.com/baptiste/gridextra/wiki/arrangeGrob)                    |  `grid.arrange`  |       yes      |     no    |
+| [(r cookbook)](http://www.cookbook-r.com/Graphs/Multiple_graphs_on_one_page_(ggplot2)) |    `multiplot`   |       no       |     no    |
+| [gtable](https://cran.r-project.org/web/packages/gtable/index.html)                    | `rbind`, `cbind` |       yes      |    yes    |
+| [cowplot](https://cran.r-project.org/web/packages/cowplot/vignettes/plot_grid.html)    |    `plot_grid`   |      yes\*     |   yes\*   |
 
 ### grid viewports and layouts
 
 Underlying all these other packages is the `grid` package, included in the core R distribution. This package provides the low-level functions used for drawing and placing objects on a device. The key concept for object placeement is that of a *viewport*: in grid terminology, this represents a rectangular subregion of the display. The default viewport takes up the entire page (device window), and by customising the viewport's location, size, and even orientation you can arrange a set of plots in just about any way you can imagine.
-
--   viewports
--   grid.layout
--   frameGrob?
 
 ``` r
 pushViewport(viewport(layout = grid.layout(2, 2)))
@@ -217,9 +211,3 @@ print(p3, vp = vplayout(2, 2))
 ```
 
 ![](arrange-ggplot_files/figure-markdown_github/comp-1.png)
-
-### Other packages/implementations
-
--   multiplot
--   cowplot
--   layOut?
