@@ -64,6 +64,20 @@ grid.arrange(
 
 ![](tableGrob_files/figure-markdown_github/theme-1.png)
 
+If the formatting parameters are shorter than the number of cells, they are recycled along columns,
+
+``` r
+t1 <- ttheme_default(core=list(
+        fg_params=list(fontface=c(rep("plain", 4), "bold.italic")),
+        bg_params = list(fill=c(rep(c("grey95", "grey90"),
+                                    length.out=4), "#6BAED6"))
+        ))
+
+grid.table(iris[1:5, 1:3], theme = t1)
+```
+
+![](tableGrob_files/figure-markdown_github/recycling-1.png)
+
 Text justification
 ------------------
 
@@ -294,7 +308,7 @@ grid.ftable(head(iris, 4), gp = gpar(fill = rep(c("grey90", "grey95"), each = 6)
 Session Info
 ------------
 
-    ## R Under development (unstable) (2015-07-21 r68706)
+    ## R version 3.2.2 RC (2015-08-06 r68871)
     ## Platform: x86_64-apple-darwin13.4.0 (64-bit)
     ## Running under: OS X 10.10.3 (Yosemite)
     ## 
@@ -306,9 +320,9 @@ Session Info
     ## [8] base     
     ## 
     ## other attached packages:
-    ## [1] gtable_0.1.2    gridExtra_2.0.0 knitr_1.10.5   
+    ## [1] gtable_0.1.2.9000 gridExtra_2.1.0   knitr_1.10.5     
     ## 
     ## loaded via a namespace (and not attached):
-    ##  [1] magrittr_1.5    formatR_1.2     tools_3.3.0     htmltools_0.2.6
-    ##  [5] yaml_2.1.13     stringi_0.5-5   rmarkdown_0.7   stringr_1.0.0  
+    ##  [1] magrittr_1.5    formatR_1.2     tools_3.2.2     htmltools_0.2.6
+    ##  [5] yaml_2.1.13     stringi_0.5-5   rmarkdown_0.6.1 stringr_1.0.0  
     ##  [9] digest_0.6.8    evaluate_0.7
