@@ -50,7 +50,7 @@ The formatting is controlled by *themes*, which are nested lists of graphical pa
 tt1 <- ttheme_default()
 tt2 <- ttheme_minimal()
 tt3 <- ttheme_minimal(
-  core=list(bg_params = list(fill = blues9, col=NA),
+  core=list(bg_params = list(fill = blues9[1:4], col=NA),
             fg_params=list(fontface=3)),
   colhead=list(fg_params=list(col="navyblue")),
   rowhead=list(fg_params=list(col="navyblue", fontface=2L)))
