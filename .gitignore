@@ -1,1 +1,8 @@
 arrange-ggplot_cache
+*.rdb
+
+*.rdx
+
+*.RData
+
+arranging-ggplot_cache/markdown_github/__packages
