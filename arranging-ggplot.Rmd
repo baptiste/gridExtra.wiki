@@ -184,7 +184,7 @@ set_panel_size <- function(p=NULL, g=ggplotGrob(p), file=NULL,
 
   g$widths[panel_index_w] <-  rep(list(width), nw)
   g$heights[panel_index_h] <-  rep(list(height), nh)
-  class(g) <- c("fixed", class(g), "ggplot")
+  class(g) <- c("fixed", class(g))
   if(!is.null(file))
    ggsave(file, g, 
           width = convertWidth(sum(g$widths) + margin, 
@@ -194,6 +194,8 @@ set_panel_size <- function(p=NULL, g=ggplotGrob(p), file=NULL,
 
   g
 }
+
+print.fixed <- function(x) grid::grid.draw(x)
 ```
 
 Note that the total size is now fixed, therefore when exporting the plot on a device it can be useful to query the size and set the width and height accordingly, to avoid clipping or white margins. This is taken into account in this example, working with `ggsave`.
