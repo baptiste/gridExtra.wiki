@@ -169,14 +169,21 @@ For such situations, the easiest solution is to set fixed dimensions to the gtab
 set_panel_size <- function(p=NULL, g=ggplotGrob(p), file=NULL, 
                            margin = unit(1,"mm"),
                            width=unit(3, "cm"), height=unit(2, "cm")){
-  
-  panels <- g$layout$name=="panel"
-  panel_index_w<- g$layout$l[panels]
-  panel_index_h<- g$layout$t[panels]
-  nw <- length(unique(panel_index_w))
-  nh <- length(unique(panel_index_h))
-  g$widths[panel_index_w] <- rep(list(width), nw)
-  g$heights[panel_index_h] <- rep(list(height), nh)
+
+  panels <- grep("panel", g$layout$name)
+  panel_index_w<- unique(g$layout$l[panels])
+  panel_index_h<- unique(g$layout$t[panels])
+  nw <- length(panel_index_w)
+  nh <- length(panel_index_h)
+
+  # the following conversion is necessary
+  # because there is no `[<-`.unit method
+  # so promoting to unit.list allows standard list indexing
+  g$widths <- grid:::unit.list(g$widths)
+  g$heights <- grid:::unit.list(g$heights)
+
+  g$widths[panel_index_w] <-  rep(list(width), nw)
+  g$heights[panel_index_h] <-  rep(list(height), nh)
   class(g) <- c("fixed", class(g), "ggplot")
   if(!is.null(file))
    ggsave(file, g, 
