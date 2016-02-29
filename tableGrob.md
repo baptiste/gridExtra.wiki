@@ -113,7 +113,7 @@ grid.arrange(g, g2, nrow=1, newpage = FALSE)
 
 ![](tableGrob_files/figure-markdown_github/sizes-1.png)
 
-The alignment of several tables can be achieved with the `gtable_join` function (internal copy adapted from `gtable`),
+The alignment of several tables can be achieved with the `combine` function (adapted from `gtable:::join`),
 
 ``` r
 d1 <- PlantGrowth[1:3,1, drop=FALSE]
@@ -122,8 +122,8 @@ d2 <- PlantGrowth[1:2,1:2]
 g1 <- tableGrob(d1)
 g2 <- tableGrob(d2)
 
-haligned <- join(g1,g2,g1, along=1)
-valigned <- join(g1,g2, along=2)
+haligned <- combine(g1,g2, along=1)
+valigned <- combine(g1,g2, along=2)
 grid.newpage()
 grid.arrange(haligned, valigned, ncol=2)
 ```
@@ -309,9 +309,9 @@ grid.ftable(head(iris, 4), gp = gpar(fill = rep(c("grey90", "grey95"), each = 6)
 Session Info
 ------------
 
-    ## R version 3.2.2 RC (2015-08-06 r68871)
+    ## R version 3.2.3 (2015-12-10)
     ## Platform: x86_64-apple-darwin13.4.0 (64-bit)
-    ## Running under: OS X 10.10.3 (Yosemite)
+    ## Running under: OS X 10.11.3 (El Capitan)
     ## 
     ## locale:
     ## [1] en_NZ.UTF-8/en_NZ.UTF-8/en_NZ.UTF-8/C/en_NZ.UTF-8/en_NZ.UTF-8
@@ -321,9 +321,9 @@ Session Info
     ## [8] base     
     ## 
     ## other attached packages:
-    ## [1] gtable_0.1.2.9000 gridExtra_2.1.0   knitr_1.10.5     
+    ## [1] gtable_0.2.0.9000 gridExtra_2.2.1   knitr_1.10.5     
     ## 
     ## loaded via a namespace (and not attached):
-    ##  [1] magrittr_1.5    formatR_1.2     tools_3.2.2     htmltools_0.2.6
+    ##  [1] magrittr_1.5    formatR_1.2     tools_3.2.3     htmltools_0.2.6
     ##  [5] yaml_2.1.13     stringi_0.5-5   rmarkdown_0.6.1 stringr_1.0.0  
     ##  [9] digest_0.6.8    evaluate_0.7
