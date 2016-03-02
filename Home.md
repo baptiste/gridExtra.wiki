@@ -17,7 +17,7 @@ Historically, `gridExtra` was based directly on `grid`, but from v>=2.0.0, I dec
 ### Problems with arrangeGrob
 > `print(arrangeGrob(p))` used to plot, now it just prints some information about the gtable. What happened, and what should I do?
 
-`print()` used to draw the results of `arrangeGrob()`, which was a design decision (reluctantly) inherited from lattice and ggplot2. The conventional way of displaying grid-based graphics is `grid.draw()`, and that's what gtable uses. So if you saved a grob `g`, and want to display it, use `grid.draw(g)` (possibly after `grid.newpage()` if you want a blank page below. Incidentally, `ggplot2` [recently gained a `grid.draw` method](https://github.com/hadley/ggplot2/commit/7387d39ad9a2121be393f2e0d9215d6e1bbc3b1a) (in the dev version), so this will eventually get a bit more consistent.
+`print()` used to draw the results of `arrangeGrob()`, which was a design decision (reluctantly) inherited from lattice and ggplot2. The conventional way of displaying grid-based graphics is `grid.draw()`, and that's what gtable uses. So if you saved a grob `g`, and want to display it, use `grid.draw(g)` (possibly after `grid.newpage()` if you want a blank page below. Incidentally, `ggplot2` [recently gained a `grid.draw` method](https://github.com/hadley/ggplot2/commit/7387d39ad9a2121be393f2e0d9215d6e1bbc3b1a), so this has eventually become a bit more consistent.
 
 BTW, `plot(g)` will produce some output, but [meant for debugging only](https://github.com/hadley/gtable/issues/39); you really want to use `grid.draw()`.
 
@@ -25,7 +25,7 @@ BTW, `plot(g)` will produce some output, but [meant for debugging only](https://
 
 > I used `ggsave()` from `ggplot2` to save the grobs returned by `arrangeGrob()`, now it fails. What happened, and what should I do?
 
-The current version of `ggsave()` does some checking that the plot object is of class `ggplot`, which prevents its use for other grobs. `arrangeGrob` used to trick it with a fake "ggplot" class, but it wasn't a good strategy. Instead, [I've convinced Hadley to remove the class check in ggsave](https://github.com/hadley/ggplot2/pull/970), which you can get in the dev version of ggplot2.
+Earlier versions of `ggplot2::ggsave()` did some checking that the plot object was of class `ggplot`, which prevented its use for other grobs. `arrangeGrob` used to trick it with a fake "ggplot" class, but it wasn't a good strategy. [Hadley removed the class check in ggsave](https://github.com/hadley/ggplot2/pull/970) in more recent versions of ggplot2, so if you encounter this issue please update your packages.
 
 ### Problems with Rstudio
 
