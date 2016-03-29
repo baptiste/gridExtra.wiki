@@ -1,15 +1,16 @@
--   Arranging multiple plots on a page
-    -   Basic strategy
-    -   Plot insets
-    -   Aligning plot panels
-    -   Fix the panel size
-    -   Multiple pages?
--   Mixed graphical components
-    -   Titles and subtitles
-    -   Legends
-    -   Tables and other grobs
--   Alternative options
-    -   grid viewports and layouts
+-   [Arranging multiple plots on a page](#arranging-multiple-plots-on-a-page)
+    -   [Basic strategy](#basic-strategy)
+    -   [Plot insets](#plot-insets)
+    -   [Aligning plot panels](#aligning-plot-panels)
+    -   [Fix the panel size](#fix-the-panel-size)
+    -   [Aligning complex plots](#aligning-complex-plots)
+    -   [Multiple pages?](#multiple-pages)
+-   [Mixed graphical components](#mixed-graphical-components)
+    -   [Titles and subtitles](#titles-and-subtitles)
+    -   [Legends](#legends)
+    -   [Tables and other grobs](#tables-and-other-grobs)
+-   [Alternative options](#alternative-options)
+    -   [grid viewports and layouts](#grid-viewports-and-layouts)
 
 The plots produced by `ggplot2` are self-contained graphical objects that may be displayed at arbitrary positions on a page. Notably, it is possible to combine multiple plots, and other graphical objects on a single page of output, although to do so you will need to learn a little bit of `grid`, the underlying graphics system used by `ggplot2`, or use helper functions provided by other packages such as `gridExtra`.
 
@@ -138,6 +139,62 @@ print.fixed <- function(x) grid::grid.draw(x)
 ```
 
 Note that the total size is now fixed, therefore when exporting the plot on a device it can be useful to query the size and set the width and height accordingly, to avoid clipping or white margins. This is taken into account in this example, working with `ggsave`.
+
+### Aligning complex plots
+
+We can use the previous strategy to align complex facetted plots. Consider
+
+``` r
+gtable_frame <- function(g, width, height){
+  panels <- g[["layout"]][grepl("panel", g[["layout"]][["name"]]), ]
+  ll <- unique(panels$l)
+  tt <- unique(panels$t)
+  
+  core <- g[seq(min(tt), max(tt)), seq(min(ll), max(ll))]
+  top <- g[seq(1, min(tt)-1), ]
+  bottom <- g[seq(max(tt)+1, nrow(g)), ]
+  left <- g[, seq(1, min(ll)-1)]
+  right <- g[, seq(max(ll)+1, ncol(g))]
+  
+  fg <- nullGrob()
+  lg <-  if(length(left))  g[seq(min(tt), max(tt)), seq(1, min(ll)-1)] else fg
+  rg <- if(length(right)) g[seq(min(tt), max(tt)), seq(max(ll)+1,ncol(g))] else fg
+  grobs = list(fg, g[seq(1, min(tt)-1), seq(min(ll), max(ll))], fg, 
+               lg, g[seq(min(tt), max(tt)), seq(min(ll), max(ll))], rg, 
+               fg, g[seq(max(tt)+1, nrow(g)), seq(min(ll), max(ll))], fg)
+  widths <- unit.c(sum(left$widths), width, sum(right$widths))
+  heights <- unit.c(sum(top$heights), height, sum(bottom$heights))
+  all <- gtable_matrix("all", grobs = matrix(grobs, ncol=3, nrow=3, byrow = TRUE), 
+                       widths = widths, heights = heights)
+  # all <- gtable_add_grob(all, rectGrob(width=width, height=height, 
+  #                                      gp=gpar(fill="grey98", alpha=0.5, lty=2, lwd=1.5)), 
+  #                        l = 2, t=2, b=2, r=2, z=Inf, name="debug")
+  
+  all
+}
+
+p1 <- ggplot(mtcars, aes(mpg, wt, colour = factor(cyl))) +
+  geom_point() 
+
+p2 <- ggplot(mtcars, aes(mpg, wt, colour = factor(cyl))) +
+  geom_point() + facet_wrap( ~ cyl, ncol=2, scales = "free") +
+  guides(colour="none") +
+  theme()
+
+p3 <- ggplot(mtcars, aes(mpg, wt, colour = factor(cyl))) +
+  geom_point() + facet_grid(. ~ cyl, scales = "free")
+
+g1 <- ggplotGrob(p1)
+g2 <- ggplotGrob(p2)
+g3 <- ggplotGrob(p3)
+fg1 <- gtable_frame(g1, width=unit(2,"in"), height=unit(1,"in"))
+fg2 <- gtable_frame(g2, width=unit(2,"in"), height=unit(2,"in"))
+fg3 <- gtable_frame(g3, width=unit(2,"in"), height=unit(2,"in"))
+
+grid.draw(rbind(fg1,fg2,fg3))
+```
+
+![](arranging-ggplot_files/figure-markdown_github/alignfacets-1.png)<!-- -->
 
 ### Multiple pages?
 
