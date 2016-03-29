@@ -208,8 +208,8 @@ We can extend the previous code to align complex facetted plots. One possible st
 - set the core width and height to a fixed dimension
 - align the individual 3x3 gtables using `rbind/cbind`
 
-```{r alignfacets, fig.height=7}
-gtable_frame <- function(g, width, height){
+```{r alignfacets, fig.height=3, fig.width=6}
+gtable_frame <- function(g, width=unit(1,"null"), height=unit(1,"null")){
   panels <- g[["layout"]][grepl("panel", g[["layout"]][["name"]]), ]
   ll <- unique(panels$l)
   tt <- unique(panels$t)
@@ -230,10 +230,8 @@ gtable_frame <- function(g, width, height){
   heights <- unit.c(sum(top$heights), height, sum(bottom$heights))
   all <- gtable_matrix("all", grobs = matrix(grobs, ncol=3, nrow=3, byrow = TRUE), 
                        widths = widths, heights = heights)
-  # all <- gtable_add_grob(all, rectGrob(width=width, height=height, 
-  #                                      gp=gpar(fill="grey98", alpha=0.5, lty=2, lwd=1.5)), 
-  #                        l = 2, t=2, b=2, r=2, z=Inf, name="debug")
-  
+  all[["layout"]][5,"name"] <- "panel" # make sure knows where the panel is
+
   all
 }
 
@@ -248,14 +246,18 @@ p2 <- ggplot(mtcars, aes(mpg, wt, colour = factor(cyl))) +
 p3 <- ggplot(mtcars, aes(mpg, wt, colour = factor(cyl))) +
   geom_point() + facet_grid(. ~ cyl, scales = "free")
 
-g1 <- ggplotGrob(p1)
-g2 <- ggplotGrob(p2)
-g3 <- ggplotGrob(p3)
-fg1 <- gtable_frame(g1, width=unit(2,"in"), height=unit(1,"in"))
-fg2 <- gtable_frame(g2, width=unit(2,"in"), height=unit(2,"in"))
-fg3 <- gtable_frame(g3, width=unit(2,"in"), height=unit(2,"in"))
-
-grid.draw(rbind(fg1,fg2,fg3))
+g1 <- ggplotGrob(p1);
+g2 <- ggplotGrob(p2);
+g3 <- ggplotGrob(p3);
+fg1 <- gtable_frame(g1)
+fg2 <- gtable_frame(g2)
+fg12 <- gtable_frame(rbind(fg1,fg2), width=unit(2,"null"), height=unit(1,"null"))
+fg3 <- gtable_frame(g3, width=unit(1,"null"), height=unit(1,"null"))
+grid.newpage()
+combined <- cbind(fg12, fg3)
+combined <- gtable_add_grob(combined, rectGrob(gp=gpar(fill="grey98", alpha=0.5, lty=2, lwd=1.5)),
+                            l=2, r=5, t=2, b=2, z=Inf, name="debug")
+grid.draw(combined)
 ```
 
 
