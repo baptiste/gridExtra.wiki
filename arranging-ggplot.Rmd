@@ -202,7 +202,11 @@ Note that the total size is now fixed, therefore when exporting the plot on a de
 
 ### Aligning complex plots
 
-We can use the previous strategy to align complex facetted plots. Consider 
+We can extend the previous code to align complex facetted plots. One possible strategy, illustrated below, is to take the following steps:
+
+- decompose each plot into a 3x3 layout, where the central cell corresponds to the core panels, surrounded by axes, legends, etc.
+- set the core width and height to a fixed dimension
+- align the individual 3x3 gtables using `rbind/cbind`
 
 ```{r alignfacets, fig.height=7}
 gtable_frame <- function(g, width, height){
