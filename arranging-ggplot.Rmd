@@ -168,7 +168,8 @@ For such situations, the easiest solution is to set fixed dimensions to the gtab
 ```{r setsize}
 set_panel_size <- function(p=NULL, g=ggplotGrob(p), file=NULL, 
                            margin = unit(1,"mm"),
-                           width=unit(3, "cm"), height=unit(2, "cm")){
+                           width=unit(4, "cm"), 
+                           height=unit(4, "cm")){
 
   panels <- grep("panel", g$layout$name)
   panel_index_w<- unique(g$layout$l[panels])
@@ -176,26 +177,33 @@ set_panel_size <- function(p=NULL, g=ggplotGrob(p), file=NULL,
   nw <- length(panel_index_w)
   nh <- length(panel_index_h)
 
-  # the following conversion is necessary
-  # because there is no `[<-`.unit method
-  # so promoting to unit.list allows standard list indexing
-  g$widths <- grid:::unit.list(g$widths)
-  g$heights <- grid:::unit.list(g$heights)
+if(getRversion() < "3.3.0"){
 
-  g$widths[panel_index_w] <-  rep(list(width), nw)
-  g$heights[panel_index_h] <-  rep(list(height), nh)
-  class(g) <- c("fixed", class(g))
+   # the following conversion is necessary
+   # because there is no `[<-`.unit method
+   # so promoting to unit.list allows standard list indexing
+   g$widths <- grid:::unit.list(g$widths)
+   g$heights <- grid:::unit.list(g$heights)
+
+   g$widths[panel_index_w] <-  rep(list(width),  nw)
+   g$heights[panel_index_h] <- rep(list(height), nh)
+
+} else {
+
+   g$widths[panel_index_w] <-  rep(width,  nw)
+   g$heights[panel_index_h] <- rep(height, nh)
+
+}
+
   if(!is.null(file))
-   ggsave(file, g, 
-          width = convertWidth(sum(g$widths) + margin, 
-                               unitTo = "in", valueOnly = TRUE),
-          height = convertHeight(sum(g$heights) + margin, 
-                                 unitTo = "in", valueOnly = TRUE))
+    ggsave(file, g, 
+           width = convertWidth(sum(g$widths) + margin, 
+                                unitTo = "in", valueOnly = TRUE),
+           height = convertHeight(sum(g$heights) + margin,  
+                                  unitTo = "in", valueOnly = TRUE))
 
   g
 }
-
-print.fixed <- function(x) grid::grid.draw(x)
 ```
 
 Note that the total size is now fixed, therefore when exporting the plot on a device it can be useful to query the size and set the width and height accordingly, to avoid clipping or white margins. This is taken into account in this example, working with `ggsave`.
@@ -214,6 +222,14 @@ gtable_frame <- function(g, width=unit(1,"null"), height=unit(1,"null")){
   ll <- unique(panels$l)
   tt <- unique(panels$t)
   
+  fixed_ar <- g$respect
+  if(fixed_ar) { # there lies madness, we want to align with aspect ratio constraints
+    ar <- as.numeric(g$heights[tt[1]]) / as.numeric(g$widths[ll[1]])
+    print(ar)
+    height <- width * ar
+    g$respect <- FALSE
+  }
+  
   core <- g[seq(min(tt), max(tt)), seq(min(ll), max(ll))]
   top <- g[seq(1, min(tt)-1), ]
   bottom <- g[seq(max(tt)+1, nrow(g)), ]
@@ -231,7 +247,7 @@ gtable_frame <- function(g, width=unit(1,"null"), height=unit(1,"null")){
   all <- gtable_matrix("all", grobs = matrix(grobs, ncol=3, nrow=3, byrow = TRUE), 
                        widths = widths, heights = heights)
   all[["layout"]][5,"name"] <- "panel" # make sure knows where the panel is
-
+  if(fixed_ar)  all$respect <- TRUE
   all
 }
 
