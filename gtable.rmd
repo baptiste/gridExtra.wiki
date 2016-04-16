@@ -6,13 +6,13 @@ output:
     toc_depth: 2
     
 ---
-```{r setup, echo=FALSE,message=FALSE}
+```{r setup, echo=-c(1:2),message=FALSE}
+require(knitr)
+opts_chunk$set(fig.width=3,fig.height=3, tidy=FALSE, cache=FALSE, fig.path='gtable/')
 require(gridExtra)
 require(grid)
 require(gtable)
 require(ggplot2)
-require(knitr)
-opts_chunk$set(fig.width=3,fig.height=3, tidy=FALSE, cache=FALSE, fig.path='gtable/')
 ```
 
 The R package `gtable` is designed to help construct and manipulate layouts containing graphical elements. The standard `grid` package in R provides low-level functions to define viewports, and place graphical elements (grobs) at specific locations within the device window. `gtable` builds upon these functions and provides a higher-level interface, where one can e.g. merge two layouts, add columns, rows, insert graphical elements in a given cell, and change the display order, among other things.
