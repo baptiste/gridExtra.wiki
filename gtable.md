@@ -21,10 +21,6 @@ This is an empty table with 3 rows and one column. `gtable_col` and `gtable_row`
 -   matrix layout of grobs
 
 ``` r
-library(grid)
-library(gridExtra)
-library(gtable)
-library(ggplot2)
 a <- rectGrob(gp = gpar(fill = "red"))
 b <- grobTree(rectGrob(), textGrob("new\ncell"))
 c <- ggplotGrob(qplot(1:10,1:10))
