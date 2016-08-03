@@ -1,12 +1,12 @@
--   Basic usage
--   Spacing
--   Aesthetic formatting
--   Text justification
--   Further gtable processing and integration
-    -   Borders and separators
-    -   Accessing existing grobs in the table
--   Faster tables: an alternative grid function
--   Session Info
+-   [Basic usage](#basic-usage)
+-   [Spacing](#spacing)
+-   [Aesthetic formatting](#aesthetic-formatting)
+-   [Text justification](#text-justification)
+-   [Further gtable processing and integration](#further-gtable-processing-and-integration)
+    -   [Borders and separators](#borders-and-separators)
+    -   [Accessing existing grobs in the table](#accessing-existing-grobs-in-the-table)
+-   [Faster tables: an alternative grid function](#faster-tables-an-alternative-grid-function)
+-   [Session Info](#session-info)
 
 Tabular data is usually formatted outside the graphics device, e.g via LaTeX, or html tables. However, in some cases it may be convenient to display *small* tables alongside graphics. A couple of packages offer this possibility with base graphics (`plotrix` for instance); the `gridExtra` provides the pair of `tableGrob/grid.table` functions for this purpose.
 
@@ -309,7 +309,7 @@ grid.ftable(head(iris, 4), gp = gpar(fill = rep(c("grey90", "grey95"), each = 6)
 Session Info
 ------------
 
-    ## R version 3.2.3 (2015-12-10)
+    ## R version 3.3.0 Patched (2016-06-07 r70726)
     ## Platform: x86_64-apple-darwin13.4.0 (64-bit)
     ## Running under: OS X 10.11.3 (El Capitan)
     ## 
@@ -321,9 +321,10 @@ Session Info
     ## [8] base     
     ## 
     ## other attached packages:
-    ## [1] gtable_0.2.0.9000 gridExtra_2.2.1   knitr_1.10.5     
+    ## [1] gtable_0.2.0    gridExtra_2.2.1 knitr_1.13     
     ## 
     ## loaded via a namespace (and not attached):
-    ##  [1] magrittr_1.5    formatR_1.2     tools_3.2.3     htmltools_0.2.6
-    ##  [5] yaml_2.1.13     stringi_0.5-5   rmarkdown_0.6.1 stringr_1.0.0  
-    ##  [9] digest_0.6.8    evaluate_0.7
+    ##  [1] drat_0.1.0         magrittr_1.5       formatR_1.3       
+    ##  [4] htmltools_0.3.5    tools_3.3.0        yaml_2.1.13       
+    ##  [7] Rcpp_0.12.5        stringi_1.1.1      rmarkdown_0.9.6.14
+    ## [10] stringr_1.0.0      digest_0.6.9       evaluate_0.9

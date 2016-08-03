@@ -1,6 +1,6 @@
--   Basic usage
--   Rotated and stretched polygons
--   Ellipses
+-   [Basic usage](#basic-usage)
+-   [Rotated and stretched polygons](#rotated-and-stretched-polygons)
+-   [Ellipses](#ellipses)
 
 The `gridExtra` package provides a basic implementation of regular polygons, `ngonGrob()/grid.ngon`, and a convenience function to draw ellipses, `ellipseGrob()/grid.ellipse()`. We illustrate below the basic usage of these vectorised functions.
 
@@ -31,7 +31,7 @@ Rotated and stretched polygons
 ``` r
 g2 <- ngonGrob(unit(xy[,1],"cm") + unit(0.5,"npc"),
               unit(xy[,2],"cm") + unit(0.5,"npc"),
-              n=seq_len(N)+2, rho=seq_len(N),
+              n=seq_len(N)+2, ar=seq_len(N),
               phase=0, angle=pi/(seq_len(N)+2),
               size=1:N+5, gp=gpar(fill=1:N))
 
@@ -48,7 +48,7 @@ Ellipses
 g3 <- ellipseGrob(unit(xy[,1],"cm") + unit(0.5,"npc"),
                   unit(xy[,2],"cm") + unit(0.5,"npc"),
                   angle=-2*seq(0,N-1)*pi/N+pi/2,
-                  size=5, rho=1/3, gp=gpar(fill=1:N))
+                  size=5, ar=3, gp=gpar(fill=1:N))
 
 grid.newpage()
 grid.draw(g3)
