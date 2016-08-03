@@ -44,7 +44,7 @@ g
     ## 1 1 (1-1,1-1) demo    rect[GRID.rect.1]
     ## 2 2 (2-2,1-1) demo  gTree[GRID.gTree.2]
     ## 3 3 (1-1,2-2) demo       gtable[layout]
-    ## 4 4 (2-2,2-2) demo lines[GRID.lines.44]
+    ## 4 4 (2-2,2-2) demo lines[GRID.lines.46]
 
 Actual drawing of the gtable on a graphics device is performed with `grid.draw()`; note that `plot()` is only defined for debugging purposes, it adds a light grey background and thin grid lines to help visualise the scene in its drawing context.
 
@@ -52,14 +52,14 @@ Actual drawing of the gtable on a graphics device is performed with `grid.draw()
 plot(g)
 ```
 
-![](gtable/plot-1.png)<!-- -->
+![](gtable/plot-1.png)
 
 ``` r
 grid.newpage()
 grid.draw(g)
 ```
 
-![](gtable/plot-2.png)<!-- -->
+![](gtable/plot-2.png)
 
 It's also easy to implement new constructor functions, e.g.
 
@@ -76,7 +76,7 @@ grid.arrange(ncol=4, grobs=gs,
 grid.rect(gp=gpar(fill=NA))
 ```
 
-![](gtable/gtable_arrange-1.png)<!-- --> \* [based on a pre-defined layout](https://gist.github.com/baptiste/7070429)
+![](gtable/gtable_arrange-1.png) \* [based on a pre-defined layout](https://gist.github.com/baptiste/7070429)
 
 ``` r
 gt <- arrangeGrob(grobs=gs, layout_matrix=rbind(c(1,1,1,2,3),
@@ -86,7 +86,7 @@ grid.draw(gt)
 grid.rect(gp=gpar(fill=NA))
 ```
 
-![](gtable/gtable_from_layout-1.png)<!-- -->
+![](gtable/gtable_from_layout-1.png)
 
 ### Components of a gtable
 
@@ -101,7 +101,7 @@ print(g)
     ## 1 1 (1-1,1-1) demo    rect[GRID.rect.1]
     ## 2 2 (2-2,1-1) demo  gTree[GRID.gTree.2]
     ## 3 3 (1-1,2-2) demo       gtable[layout]
-    ## 4 4 (2-2,2-2) demo lines[GRID.lines.44]
+    ## 4 4 (2-2,2-2) demo lines[GRID.lines.46]
 
 ``` r
 names(g)
