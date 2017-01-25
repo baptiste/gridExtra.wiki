@@ -146,7 +146,7 @@ if(getRversion() < "3.3.0"){
 }
 ```
 
-Note that the total size is now fixed, therefore when exporting the plot on a device it can be useful to query the size and set the width and height accordingly, to avoid clipping or white margins. This is taken into account in this example, working with `ggsave`.
+Note that the total size is now fixed, therefore when exporting the plot on a device it can be useful to query the size and set the width and height accordingly, to avoid clipping or white margins. This is taken into account in this example, working with `ggsave`. This function is available in the `egg` package (on github).
 
 ### Aligning complex plots
 
@@ -216,7 +216,23 @@ combined <- gtable_add_grob(combined, rectGrob(gp=gpar(fill="grey98", alpha=0.5,
 grid.draw(combined)
 ```
 
-![](arranging-ggplot_files/figure-markdown_github/alignfacets-1.png)<!-- -->
+![](arranging-ggplot_files/figure-markdown_github/alignfacets-1.png)
+
+This strategy is implemented in the experimental `egg` package available on github. Aligning plots is achieved simply as follows,
+
+``` r
+library(egg)
+p1 <- ggplot(mtcars, aes(mpg, wt, colour = factor(cyl))) +
+geom_point() 
+p2 <- ggplot(mtcars, aes(mpg, wt, colour = factor(cyl))) +
+geom_point() + facet_wrap( ~ cyl, ncol=2, scales = "free") +
+guides(colour="none") +
+theme()
+
+ggarrange(p1, p2, widths = 1:2)
+```
+
+![](arranging-ggplot_files/figure-markdown_github/egg-1.png)
 
 ### Multiple pages?
 
@@ -238,6 +254,8 @@ grid.arrange(p3, p3, p3, nrow=1,
 ```
 
 ![](arranging-ggplot_files/figure-markdown_github/titles-1.png)
+
+Recent versions of ggplot2 have added built-in options to add a subtitle and a caption; the two stategies are somewhat complementary (`grid.arrange` aligns elements with respect to the entire plot, whereas ggplot2 places them with respect to the plot panel area).
 
 ### Legends
 
@@ -285,6 +303,7 @@ We've focused on `grid.arrange()` for simplicity, but there are numerous alterna
 | [(r cookbook)](http://www.cookbook-r.com/Graphs/Multiple_graphs_on_one_page_(ggplot2)) |    `multiplot`   |       no       |     no    |
 | [gtable](https://cran.r-project.org/web/packages/gtable/index.html)                    | `rbind`, `cbind` |       yes      |    yes    |
 | [cowplot](https://cran.r-project.org/web/packages/cowplot/vignettes/plot_grid.html)    |    `plot_grid`   |      yes\*     |   yes\*   |
+| [egg](https://github.com/baptiste/egg)                                                 |    `ggarrange`   |       yes      |    yes    |
 
 ### grid viewports and layouts
 
