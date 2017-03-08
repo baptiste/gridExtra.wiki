@@ -38,7 +38,7 @@ There was a problem calling `dev.new` with Rstudio's built-in graphics device, [
 > Shiny's `renderPlot()` [doesn't render my plots](https://github.com/rstudio/shiny/issues/781) with `grid.arrange`
 
 [Link to a suggested workaround](https://github.com/baptiste/gridextra/blob/master/inst/testing/shiny.R)
-
+[workaround in answer](http://stackoverflow.com/questions/33040827/rshiny-reactive-output-is-not-working-within-grid-arrangefrom-gridextra/42678262#42678262)
 
 ## Problems with `grid.table()`
 
