@@ -294,7 +294,7 @@ grid.arrange(tableGrob(mtcars[1:4, 1:4]), p2,
 Alternative options
 -------------------
 
-We've focused on `grid.arrange()` for simplicity, but there are numerous alternatives to achieve similar arrangements of plots. We list below some of the most common options.
+We've focused on `grid.arrange()` for simplicity, but there are numerous alternatives to achieve similar arrangements of plots. We list below some of the most common options (in order of appearance).
 
 | Package                                                                                |    Function(s)   | ggsave compat. | alignment |
 |----------------------------------------------------------------------------------------|:----------------:|:--------------:|:---------:|
