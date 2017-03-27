@@ -307,7 +307,7 @@ We've focused on `grid.arrange()` for simplicity, but there are numerous alterna
 
 ### grid viewports and layouts
 
-Underlying all these other packages is the `grid` package, included in the core R distribution. This package provides the low-level functions used for drawing and placing objects on a device. The key concept for object placeement is that of a *viewport*: in grid terminology, this represents a rectangular subregion of the display. The default viewport takes up the entire page (device window), and by customising the viewport's location, size, and even orientation you can arrange a set of plots in just about any way you can imagine.
+Underlying all these other packages is the `grid` package, included in the core R distribution. This package provides the low-level functions used for drawing and placing objects on a page (device). The key concept for object placeement is that of a *viewport*: in grid terminology, this represents a rectangular subregion of the page or display. The default viewport takes up the entire page, and by customising the viewport's location, size, and even orientation you can arrange a set of plots in just about any way you can imagine.
 
 ``` r
 pushViewport(viewport(layout = grid.layout(2, 2)))
